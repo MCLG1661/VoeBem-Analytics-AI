@@ -124,6 +124,8 @@ A camada Gold disponibiliza quatro conjuntos principais de indicadores:
 | `kpi_aeroportos_origem` | Indicadores operacionais por aeroporto de origem |
 | `kpi_mensal` | Indicadores mensais e análise da evolução temporal dos voos |
 
+**Leitura de `total_voos`:** o indicador conta registros VRA do grupo sem filtro por `situacao_voo`, podendo incluir cancelamentos. Na tabela mensal, entram apenas registros com data de partida prevista válida. O percentual de atrasos usa como denominador os registros com dados de partida suficientes para calcular o atraso.
+
 ---
 
 ## 🤖 VoeBem Flight Analytics
@@ -217,6 +219,16 @@ VoeBem-Analytics-AI/
 ```
 
 ---
+
+## ▶️ Como executar no Databricks
+
+Use um workspace com Spark, Delta Lake e Unity Catalog. O ambiente precisa oferecer suporte à leitura de volumes, ao metadado de arquivo `_metadata.file_path` e à opção CSV `skipRows`. Importe os quatro notebooks e associe-os a um recurso de computação compatível.
+
+1. Prepare o catálogo `voebem`, o schema `bronze` e os volumes `arquivos` e `referências`. Garanta acesso de leitura aos volumes e permissão para criar os schemas `silver` e `gold` e gravar as tabelas de saída.
+2. Baixe os [CSVs mensais do Voo Regular Ativo (VRA)](https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/voos-e-operacoes-aereas/voo-regular-ativo-vra) e coloque-os em `/Volumes/voebem/bronze/arquivos`. O recorte indicado no notebook é agosto de 2025 a julho de 2026. A ingestão lê todos os CSVs do volume, e a célula de inspeção espera `VRA_20258.csv`. Para usar outro recorte, ajuste também o arquivo de inspeção.
+3. Coloque os arquivos de referência em `/Volumes/voebem/bronze/referências` com os nomes esperados pelo notebook: `AerodromosPublicos.csv`, `pda_empresas_aereas_nacionais.csv` e `pda_empresas_aereas_estrangeiros.csv`.
+4. Execute `01_Bronze_VRA`, `02_Bronze_Referencias`, `03_Silver_VRA` e `04_Gold_Analytics` nessa ordem. As tabelas de saída usam o modo `overwrite`. Execute em um catálogo dedicado ao projeto ou ajuste `CATALOG` e os caminhos dos volumes nos notebooks antes de gravar em outro ambiente.
+5. Para reproduzir a demonstração no Genie, configure o agente no workspace e selecione as quatro tabelas Gold listadas acima.
 
 ## 🔄 Pipeline
 
