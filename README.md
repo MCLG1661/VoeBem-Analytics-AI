@@ -187,6 +187,53 @@ Esses exemplos demonstram o fluxo completo do projeto: **dados públicos → Eng
 
 ---
 
+## 📊 Dashboard executivo e governança — 07/12/2026
+
+O dashboard **VoeBem Analytics AI — Aviation Intelligence** foi publicado no Databricks como demonstração exploratória baseada nas tabelas Silver e Gold existentes.
+
+[Dashboard publicado (acesso restrito a usuários autorizados)](https://dbc-58b7bdce-fb62.cloud.databricks.com/dashboardsv3/01f1f2812f841f46b9ce4f51a4d1fbf5/published?o=7474652908054977)
+
+### Resultados observados no workspace
+
+| Indicador | Resultado |
+| --- | ---: |
+| Registros VRA | 1.014.705 |
+| Registros com status REALIZADO | 985.560 |
+| Registros com status CANCELADO | 29.145 |
+| Taxa de cancelamento | 2,87% |
+| Testes de consolidação aprovados | 76 de 76 |
+| Cobertura cadastral de origem após enriquecimento exploratório | 99,88% |
+| Cobertura cadastral de destino após enriquecimento exploratório | 99,88% |
+
+Os resultados foram observados nas execuções dos notebooks no Databricks. A aprovação dos testes refere-se à reconciliação analítica executada, não a uma certificação integral dos dados.
+
+### Notebooks complementares executados no workspace
+
+| Notebook | Finalidade |
+| --- | --- |
+| 05_Data_Quality_Profile | Perfil de qualidade |
+| 06_Data_Quality_Investigation | Investigação de inconsistências |
+| 07_Data_Quality_Rules | Avaliação de regras de qualidade |
+| 08_Reference_Data_Enrichment | Enriquecimento exploratório de referências |
+| 09 (Aviation Intelligence) | Diagnóstico operacional inicial |
+| 10_Operational_Performance_KPIs | Indicadores operacionais e reconciliação |
+| 11_Analytical_Consolidation | Consolidação e testes analíticos |
+
+Essas etapas foram executadas sem escrita persistente; a disponibilidade dos notebooks complementares neste repositório não é afirmada. O enriquecimento exploratório não implica alteração das tabelas usadas pelo dashboard.
+
+### Limitações e interpretação
+
+- Fuso horário original e completude temporal ainda não validados.
+- A série mensal considera registros com partida prevista válida; agosto de 2026 é parcial e não permite concluir queda de demanda.
+- Foram sinalizados timestamps de chegada futuros, que exigem investigação antes de conclusões temporais.
+- Cobertura cadastral não comprova validade histórica dos códigos.
+- Registros VRA não equivalem necessariamente a voos únicos; ausência de referência não implica registro inválido.
+- O dashboard não constitui monitoramento em tempo real nem previsão operacional.
+
+**English summary:** The restricted-access executive dashboard was published on December 7, 2026. Workspace results show 1,014,705 VRA records, 29,145 cancellations and 76/76 analytical reconciliation checks passed. Reference enrichment was exploratory and non-persistent. Time-zone semantics, temporal completeness and future-dated timestamps remain unresolved.
+
+---
+
 ## 🛠️ Tecnologias utilizadas
 
 - Databricks
@@ -287,7 +334,7 @@ Insights de Negócio
 
 Entre as possíveis extensões do projeto estão:
 
-- criação de dashboard executivo;
+- evolução do dashboard executivo publicado;
 - ampliação dos indicadores operacionais;
 - análises comparativas de atrasos;
 - identificação de padrões sazonais;
