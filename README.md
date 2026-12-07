@@ -215,11 +215,11 @@ Os resultados foram observados nas execuções dos notebooks no Databricks. A ap
 | 06_Data_Quality_Investigation | Investigação de inconsistências |
 | 07_Data_Quality_Rules | Avaliação de regras de qualidade |
 | 08_Reference_Data_Enrichment | Enriquecimento exploratório de referências |
-| 09 (Aviation Intelligence) | Diagnóstico operacional inicial |
+| 09_Aviation_Intelligence | Diagnóstico operacional inicial |
 | 10_Operational_Performance_KPIs | Indicadores operacionais e reconciliação |
 | 11_Analytical_Consolidation | Consolidação e testes analíticos |
 
-Essas etapas foram executadas sem escrita persistente; a disponibilidade dos notebooks complementares neste repositório não é afirmada. O enriquecimento exploratório não implica alteração das tabelas usadas pelo dashboard.
+Essas etapas foram executadas sem escrita persistente; os sete notebooks complementares estão disponíveis na pasta `notebooks/`. O enriquecimento exploratório não implica alteração das tabelas usadas pelo dashboard.
 
 ### Limitações e interpretação
 
@@ -260,7 +260,14 @@ VoeBem-Analytics-AI/
 │   ├── 01_Bronze_VRA.ipynb
 │   ├── 02_Bronze_Referencias.ipynb
 │   ├── 03_Silver_VRA.ipynb
-│   └── 04_Gold_Analytics.ipynb
+│   ├── 04_Gold_Analytics.ipynb
+│   ├── 05_Data_Quality_Profile.ipynb
+│   ├── 06_Data_Quality_Investigation.ipynb
+│   ├── 07_Data_Quality_Rules.ipynb
+│   ├── 08_Reference_Data_Enrichment.ipynb
+│   ├── 09_Aviation_Intelligence.ipynb
+│   ├── 10_Operational_Performance_KPIs.ipynb
+│   └── 11_Analytical_Consolidation.ipynb
 │
 └── README.md
 ```
